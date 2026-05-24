@@ -1,12 +1,12 @@
 import { createApp } from "https://unpkg.com/petite-vue?module";
 createApp({
   mounted() {
-    fetch("./excel/archivo.xlsx")
-      .then((res) => res.blob())
-      .then((blob) =>
-        this.readXlxs(new File([blob], "archivo.xlxs", { type: blob.type })),
-      );
-    console.log("inicio");
+    // fetch("./excel/archivo.xlsx")
+    //   .then((res) => res.blob())
+    //   .then((blob) =>
+    //     this.readXlxs(new File([blob], "archivo.xlxs", { type: blob.type })),
+    //   );
+    // console.log("inicio");
   },
 
   async readXlxs(file) {

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metro</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app" @vue:mounted="mounted">
+      <div style="padding: 1rem; gap: 1rem; display: grid">
+        <label>Seleccionar Excel</label>
+        <input
+          type="file"
+          accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          @input="readXlxs($event.target.files[0])"
+        />
+      </div>
+
+      <div class="espacio">
+        <div class="espacio-arriba">
+          <div class="espacio-arriba-izquierda">
+            <div data-estante="1"></div>
+            <div data-estante="1"></div>
+            <div data-estante="1"></div>
+          </div>
+
+          <div
+            style="
+              background: purple;
+              width: 100px;
+              height: 100px;
+              border-radius: 50%;
+              margin: auto;
+            "
+          ></div>
+
+          <div class="espacio-arriba-derecha">
+            <div data-estante="1"></div>
+            <div data-estante="1"></div>
+            <div data-estante="1"></div>
+            <div data-estante="1"></div>
+            <div data-estante="1"></div>
+            <div data-estante="1"></div>
+          </div>
+        </div>
+        <div class="espacio-abajo">
+          <div class="espacio-abajo-child">
+            <div class="espacio-abajo-child-left" data-estante="1"></div>
+            <div class="espacio-abajo-child-right" data-estante="1"></div>
+          </div>
+
+          <div class="espacio-abajo-child">
+            <div class="espacio-abajo-child-left" data-estante="1"></div>
+            <div class="espacio-abajo-child-right" data-estante="1"></div>
+          </div>
+
+          <div class="espacio-abajo-child">
+            <div class="espacio-abajo-child-left" data-estante="1"></div>
+            <div class="espacio-abajo-child-right" data-estante="1"></div>
+          </div>
+
+          <div class="espacio-abajo-child">
+            <div class="espacio-abajo-child-left" data-estante="1"></div>
+            <div class="espacio-abajo-child-right" data-estante="1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

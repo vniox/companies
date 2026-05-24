@@ -1,12 +1,12 @@
 import { createApp } from "https://unpkg.com/petite-vue?module";
 createApp({
   mounted() {
-    // fetch("./excel/archivo.xlsx")
-    //   .then((res) => res.blob())
-    //   .then((blob) =>
-    //     this.readXlxs(new File([blob], "archivo.xlxs", { type: blob.type })),
-    //   );
-    // console.log("inicio");
+    fetch("./excel/archivo.xlsx")
+      .then((res) => res.blob())
+      .then((blob) =>
+        this.readXlxs(new File([blob], "archivo.xlxs", { type: blob.type })),
+      );
+    console.log("inicio");
   },
 
   async readXlxs(file) {
@@ -51,15 +51,20 @@ createApp({
       (item) => item.c_digo_de_proveedor,
     );
 
-    console.log(items);
-    console.log(H009);
-    console.log(c_digo_de_proveedor);
-    console.log("estantes");
+    const codigos = [
+      ...new Set(H009.map((item) => item.c_digo_de_proveedor)),
+    ].map((codigo) => {
+      return c_digo_de_proveedor[codigo];
+    });
+
+    // console.log(items);
+    // console.log(codigos);
+    // console.log(c_digo_de_proveedor);
+    // console.log("estantes");
 
     const estantes = document.querySelectorAll("[data-estante]");
-    console.log(estantes);
 
-    Object.values(c_digo_de_proveedor).forEach((values, index) => {
+    codigos.forEach((values, index) => {
       const estante = estantes[index];
       const value = values[0];
 
